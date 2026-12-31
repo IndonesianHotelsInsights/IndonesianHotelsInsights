@@ -1590,3 +1590,76 @@ body.show-missing .amenity-link.is-missing{
     height: 220px;
   }
 }
+
+
+/* =========================================
+   Signature Facilities and Architectural Features
+   ========================================= */
+
+.signature-facilities {
+  grid-column: 1 / -1;
+  width: 100%;
+  box-sizing: border-box;
+  margin-top: 20px;
+  padding-top: 20px;
+  border-top: 1px solid #cfc7b8;
+}
+
+.signature-facilities h5 {
+  margin: 0 0 16px;
+}
+
+.signature-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 15px;
+  padding: 16px 0;
+  border-bottom: 1px solid #d8d0c2;
+}
+
+.signature-item:last-child {
+  border-bottom: none;
+}
+
+.signature-image {
+  width: 145px;
+  height: 109px;
+  object-fit: cover;
+  border-radius: 12px;
+  flex-shrink: 0;
+}
+
+.signature-description {
+  flex: 1;
+  min-width: 0;
+}
+
+.signature-description strong {
+  display: block;
+  font-size: 14px;
+  margin-bottom: 6px;
+}
+
+.signature-description p {
+  margin: 0;
+  font-size:13px;
+  line-height: 1.6;
+}
+
+/* Mobile layout */
+
+@media (max-width: 600px) {
+
+  .signature-item {
+    gap: 12px;
+  }
+
+  .signature-image {
+    width: 110px;
+    height: 83px;
+  }
+
+}
+.signature-image {
+  cursor: pointer;
+}

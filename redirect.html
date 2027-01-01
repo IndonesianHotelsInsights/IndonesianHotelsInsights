@@ -1,177 +1,52 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="robots" content="noindex, follow" />
-    <title>Leaving Indonesian Hotels Insights</title>
-    <style>
-      * {
-        box-sizing: border-box;
-      }
-      body {
-        margin: 0;
-        background: #f2ebe2;
-        color: #39342d;
-        font:
-          16px system-ui,
-          sans-serif;
-        min-height: 100vh;
-        display: flex;
-        flex-direction: column;
-      }
-      header,
-      footer {
-        text-align: center;
-        padding: 24px;
-        background: #fff;
-      }
-      header strong {
-        font-size: 18px;
-      }
-      header p,
-      footer {
-        font-size: 13px;
-        color: #73695a;
-      }
-      main {
-        width: min(90%, 720px);
-        margin: auto;
-        padding: 44px 20px;
-        text-align: center;
-      }
-      h1 {
-        font-size: 24px;
-        font-weight: 600;
-      }
-      h2 {
-        font-size: 20px;
-      }
-      .spinner {
-        width: 48px;
-        height: 48px;
-        border: 4px solid #ded5c7;
-        border-top-color: #9b8665;
-        border-radius: 50%;
-        margin: 0 auto 28px;
-        animation: spin 1s linear infinite;
-      }
-      @keyframes spin {
-        to {
-          transform: rotate(360deg);
-        }
-      }
-      @media (prefers-reduced-motion: reduce) {
-        .spinner {
-          animation: none;
-        }
-      }
-      a {
-        color: #2454a4;
-      }
-      [hidden] {
-        display: none !important;
-      }
-    </style>
-  </head>
-  <body>
-    <header>
-      <strong>Indonesian Hotels Insights</strong>
-      <p>See the Hotel. Feel the Experience. Appreciate the Difference.</p>
-    </header>
-    <main>
-      <div id="spinner" class="spinner" hidden aria-hidden="true"></div>
-      <h1 id="message">Hotel website redirect</h1>
-      <h2 id="hotel"></h2>
-      <p id="thanks">Thank you for visiting Indonesian Hotels Insights.</p>
-      <p id="status" role="status">
-        Please select an approved hotel link from IHI.
-      </p>
-      <p><a id="destination" hidden>Continue to the official website</a></p>
-      <p><a id="cancel" href="/">Return to IHI</a></p>
-      <noscript
-        >JavaScript is required for this redirect. Please return to
-        IHI.</noscript
-      >
-    </main>
-    <footer>© 2027 Indonesian Hotels Insights</footer>
-    <script>
-      // Approved hotel destinations. Add future hotels here.
-      const hotels = {
-        "papandayan-bandung": {
-          name: "The Papandayan Hotel",
-          city: "Bandung",
-          rooms: { classic: "Classic" },
-          url: "https://thepapandayan.com/",
-        },
-      };
-      const params = new URLSearchParams(location.search);
-      const key = params.get("hotel");
-      if (Object.prototype.hasOwnProperty.call(hotels, key)) {
-        const hotel = hotels[key];
-        document.getElementById("message").textContent =
-          "You are heading to the hotel's official website.";
-        document.getElementById("hotel").textContent = hotel.name;
-        document.getElementById("spinner").hidden = false;
-        const link = document.getElementById("destination");
-        link.href = hotel.url;
-        link.hidden = false;
-        document.getElementById("status").textContent =
-          "You will be redirected automatically in 3 seconds.";
-        if (
-          params.get("analytics_test") === "1" &&
-          sessionStorage.getItem("ihi_analytics_test_consent") !== "yes"
-        ) {
-          document.getElementById("status").textContent =
-            "Analytics test: choose whether to send a test referral to Google Analytics.";
-          const test = document.createElement("button");
-          test.textContent = "Agree and send test referral";
-          test.addEventListener("click", () => {
-            sessionStorage.setItem("ihi_analytics_test_consent", "yes");
-            location.reload();
-          });
-          document.getElementById("status").after(test);
-        } else {
-          // Test tracking only on explicit opt-in via ?analytics_test=1.
-          // Public tracking remains disabled until an appropriate consent mechanism is implemented.
-          if (
-            params.get("analytics_test") === "1" &&
-            sessionStorage.getItem("ihi_analytics_test_consent") === "yes"
-          ) {
-            window.dataLayer = window.dataLayer || [];
-            function gtag() {
-              window.dataLayer.push(arguments);
-            }
-            gtag("js", new Date());
-            gtag("config", "G-SRNMFZYHX2", {
-              send_page_view: false,
-              allow_google_signals: false,
-              allow_ad_personalization_signals: false,
-            });
-            gtag("event", "hotel_website_click", {
-              hotel_name: hotel.name,
-              hotel_city: hotel.city,
-              room_type: Object.prototype.hasOwnProperty.call(
-                hotel.rooms,
-                params.get("room"),
-              )
-                ? hotel.rooms[params.get("room")]
-                : "Unknown",
-              destination_url: hotel.url,
-            });
-            const tag = document.createElement("script");
-            tag.async = true;
-            tag.src =
-              "https://www.googletagmanager.com/gtag/js?id=G-SRNMFZYHX2";
-            document.head.appendChild(tag);
-          }
-          const timer = setTimeout(() => location.replace(hotel.url), 3000);
-          document
-            .getElementById("cancel")
-            .addEventListener("click", () => clearTimeout(timer));
-          link.addEventListener("click", () => clearTimeout(timer));
-        }
-      }
-    </script>
-  </body>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, follow">
+<title>Leaving Indonesian Hotels Insights</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f2ebe2;color:#39342d;font:16px system-ui,sans-serif;min-height:100vh;display:flex;flex-direction:column}header,footer{text-align:center;padding:24px;background:#fff}header strong{font-size:18px}header p,footer{font-size:13px;color:#73695a}main{width:min(90%,720px);margin:auto;padding:44px 20px;text-align:center}h1{font-size:24px;font-weight:600}h2{font-size:20px}.spinner{width:48px;height:48px;border:4px solid #ded5c7;border-top-color:#9b8665;border-radius:50%;margin:0 auto 28px;animation:spin 1s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}@media(prefers-reduced-motion:reduce){.spinner{animation:none}}a{color:#2454a4} [hidden]{display:none!important}
+</style>
+</head>
+<body>
+<header><strong>Indonesian Hotels Insights</strong><p>See the Hotel. Feel the Experience. Appreciate the Difference.</p></header>
+<main>
+<div id="spinner" class="spinner" hidden aria-hidden="true"></div>
+<h1 id="message">Hotel website redirect</h1>
+<h2 id="hotel"></h2>
+<p id="thanks">Thank you for visiting Indonesian Hotels Insights.</p>
+<p id="status" role="status">Please select an approved hotel link from IHI.</p>
+<p><a id="destination" hidden>Continue to the official website</a></p>
+<p><a id="cancel" href="/">Return to IHI</a></p>
+<noscript>JavaScript is required for this redirect. Please return to IHI.</noscript>
+</main>
+<footer>© 2027 Indonesian Hotels Insights</footer>
+<script>
+// Approved hotel destinations. Add future hotels here.
+const hotels = {
+  'papandayan-bandung': {name:'The Papandayan Hotel', url:'https://thepapandayan.com/'}
+};
+const params = new URLSearchParams(location.search);
+const key = params.get('hotel');
+if (Object.prototype.hasOwnProperty.call(hotels,key)) {
+  const hotel = hotels[key];
+  document.getElementById('message').textContent = "You are heading to the hotel's official website.";
+  document.getElementById('hotel').textContent = hotel.name;
+  document.getElementById('spinner').hidden = false;
+  const link = document.getElementById('destination');
+  link.href = hotel.url;
+  link.hidden = false;
+  document.getElementById('status').textContent = 'You will be redirected automatically in 3 seconds.';
+  // Count one visit to a valid redirect page. No cookies or visitor identifiers.
+  const test = params.get('counter_test') === '1';
+  fetch('/.netlify/functions/referral-counter' + (test ? '?test=1' : ''), {
+    method: 'POST', credentials: 'omit', keepalive: true, cache: 'no-store'
+  }).catch(() => {}); // A counter failure must never prevent a hotel visit.
+  const timer = setTimeout(() => location.replace(hotel.url), 3000);
+  document.getElementById('cancel').addEventListener('click', () => clearTimeout(timer));
+  link.addEventListener('click', () => clearTimeout(timer));
+}
+</script>
+</body>
 </html>

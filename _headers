@@ -1,0 +1,17 @@
+/redirect.html
+  Cache-Control: no-store, max-age=0
+
+/redirect
+  Cache-Control: no-store, max-age=0
+
+/rooms/*
+  Cache-Control: no-cache
+
+/hotels/*
+  Cache-Control: no-cache
+
+/
+  Cache-Control: no-cache
+
+/index.html
+  Cache-Control: no-cache

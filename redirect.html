@@ -98,11 +98,19 @@
     <script>
       // Approved hotel destinations. Add future hotels here.
       const hotels = {
-        "papandayan-bandung": {
-          name: "The Papandayan Hotel",
-          url: "https://thepapandayan.com/",
-        },
-      };
+            "papandayan-bandung": {
+            name: "The Papandayan Hotel",
+            url: "https://thepapandayan.com/",
+            },
+            "aviary-bintaro": {
+            name: "Aviary Bintaro",
+            url: "OFFICIAL WEBSITE URL",
+            },
+            "jambuluwuk-thamrin": {
+            name: "Jambuluwuk Thamrin",
+            url: "OFFICIAL WEBSITE URL",
+           },
+        };
       const params = new URLSearchParams(location.search);
       const key = params.get("hotel");
       if (Object.prototype.hasOwnProperty.call(hotels, key)) {
